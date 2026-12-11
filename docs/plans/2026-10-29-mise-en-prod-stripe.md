@@ -5,7 +5,7 @@
 ## Où on en est (fait le 28/10)
 
 - Le paiement Stripe fonctionne de bout en bout **en mode test, en local** : paiement avec la carte 4242, webhook reçu (200), accès débloqué.
-- Le code est sur la branche `feature/stripe-paiement` (poussée sur GitHub), **pas encore fusionnée dans `master`** → le site en ligne n'a pas changé.
+- Tout le code (paiement Stripe, « Offrir l'accès », script des anciens utilisateurs, préambule et conclusion) est sur la branche `feature/preambule-conclusion` (poussée sur GitHub, `feature/stripe-paiement` y a été fusionnée le 11/12), **pas encore fusionnée dans `master`** → le site en ligne n'a pas changé.
 - `vercel-build` (dans `package.json`) applique `prisma migrate deploy` sur les déploiements de **production** uniquement → la colonne `User.paidAt` sera créée automatiquement au déploiement.
 - En local (disque exFAT) : lancer le site avec `npm run dev:webpack`, pas `npm run dev`.
 - En local, le webhook passe par : `stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:3000/api/stripe/webhook`
@@ -42,7 +42,7 @@ Après la mise en ligne, tout compte USER sans paiement est renvoyé vers `/paie
 - Ensuite, pour offrir l'accès à quelqu'un : il crée son compte, puis un admin ou l'owner clique **« Offrir l'accès »** dans Admin → Utilisateurs (bouton « Retirer » pour l'annuler ; un accès payé par Stripe ne peut pas être retiré)
 
 ### 6. Mise en ligne (avec Claude)
-- [ ] Fusionner `feature/stripe-paiement` dans `master` → Vercel déploie
+- [ ] Fusionner `feature/preambule-conclusion` dans `master` → Vercel déploie
 - [ ] Vérifier que le build passe. Si erreur Prisma **P3005** (base créée sans migrations) → la résoudre avec Claude ; le site actuel reste en ligne tant que le build échoue
 - [ ] Lancer le script des anciens utilisateurs (`DATABASE_URL` de prod) :
   - simulation : `npx tsx scripts/grant-access-existing-users.ts --avant=<date de mise en ligne>`

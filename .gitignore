@@ -45,3 +45,6 @@ next-env.d.ts
 nul
 
 .vercel
+
+# macOS metadata files (AppleDouble) created on exFAT drives
+._*
